@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Agentforce AI Support / Search Results Toggle</masterLabel>
+    <description>Renders two tabs ("AI Support" and "Search Results") on the same page as agentforceChatInlineContainer. Clicking a tab shows/hides that container in place instead of navigating.</description>
+    <targets>
+        <target>lightningCommunity__Default</target>
+        <target>lightningCommunity__Page</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="activeLabel" type="String" label="AI Support Tab Label" description="Label for the tab that shows the inline chat container" default="AI Support" />
+            <property name="buttonLabel" type="String" label="Search Results Tab Label" description="Label for the tab that hides the inline chat container" default="Search Results" />
+            <property name="buttonColor" type="Color" label="Active Tab Color" description="Text/underline color of whichever tab is active" default="#d63b26" />
+            <property name="inactiveColor" type="Color" label="Inactive Tab Color" description="Text/underline color of whichever tab is not active" default="#3e3e3c" />
+            <property name="startWithSearchResultsActive" type="Boolean" label="Start on Search Results" description="Leave OFF to start with AI Support active (chat container visible). Turn ON to start with Search Results active (chat container hidden)." default="false" />
+            <property name="targetPath" type="String" label="Deprecated - unused" description="No longer used now that both tabs toggle a same-page container instead of navigating. Kept only because the platform doesn't allow removing a property once a component using it is published." />
+            <property name="searchPagePath" type="String" label="Deprecated - unused" description="No longer used. See Target Page Path." default="/global-search" />
+            <property name="queryParam" type="String" label="Deprecated - unused" description="No longer used. See Target Page Path." default="term" />
+            <property name="isActive" type="Boolean" label="Deprecated - unused" description="No longer used. See Target Page Path." default="false" />
+            <property name="hideWhenNoQuery" type="Boolean" label="Deprecated - unused" description="No longer used. See Target Page Path." default="false" />
+            <property name="appendTermAsPathSegment" type="Boolean" label="Deprecated - unused" description="No longer used. See Target Page Path." default="false" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

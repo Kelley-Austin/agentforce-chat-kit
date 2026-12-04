@@ -20,6 +20,7 @@
         <members>agentforceChatInlineContainerCPE</members>
         <members>agentforceFlowContainer</members>
         <members>agentforceFlowContainerCPE</members>
+        <members>agentforceStartChatButton</members>
         <members>esdEmbeddedMessagingPrechat</members>
         <members>esdUserContextCapture</members>
         <name>LightningComponentBundle</name>

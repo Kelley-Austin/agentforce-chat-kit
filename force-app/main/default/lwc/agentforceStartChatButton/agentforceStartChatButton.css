@@ -1,0 +1,30 @@
+.agentforce-tab-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.agentforce-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    padding: 0.75rem 0.25rem;
+    border: none;
+    border-bottom: 3px solid var(--tab-border-color, #dddbda);
+    border-radius: 0;
+    color: var(--tab-text-color, #3e3e3c);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.agentforce-tab.is-active {
+    font-weight: 600;
+    cursor: default;
+}
+
+.agentforce-tab:hover:not(.is-active) {
+    color: var(--tab-hover-color, #f05918);
+}

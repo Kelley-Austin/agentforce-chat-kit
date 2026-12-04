@@ -70,6 +70,7 @@ The core runtime components are decoupled through the **`AgentforceSessionChanne
 | `agentforceChatCPE` | No | (CPE) | Custom Property Editor for `agentforceChat`. Schema-driven; serializes settings into the `configJson` property. |
 | `agentforceChatInlineContainer` | Yes | `lightningCommunity__Page`, `Default` | The on-page placement target. Renders the welcome screen + input, dispatches `chatstart`, and registers itself at `window.__agentforceChatInlineContainer`. |
 | `agentforceChatInlineContainerCPE` | No | (CPE) | Custom Property Editor for the inline container. |
+| `agentforceStartChatButton` | Yes | `lightningCommunity__Page`, `Default` | **AI Support / Search Results toggle.** Two tabs placed on the same page as the inline container; clicking a tab shows/hides the container in place (via `window.__agentforceChatInlineContainer.showContainer()` / `hideContainer()`) without navigating or tearing down the chat. Labels, colors and starting tab are configurable in Experience Builder. |
 | `agentforceActivityTracker` | Yes | Community + `AppPage`, `RecordPage`, `HomePage` | Headless analytics. Subscribes to the session channel and upserts one rolling `Agentforce_Activity__c` row per session. Configurable per-event-type tracking. |
 | `agentforceFlowContainer` | Yes | `lightningCommunity__Page`, `Default` | Renders a selected Screen Flow when a conversation starts, passing the conversation/session id as a Flow input variable. |
 | `agentforceFlowContainerCPE` | No | (CPE) | Custom Property Editor for the flow container. Lists active Screen Flows via Apex. |
@@ -243,7 +244,8 @@ Post-deploy, in the org:
 1. Grant access to `Agentforce_Activity__c` and its fields (object + FLS) to the relevant profiles/permission sets.
 2. In Experience Builder, add **Agentforce Chat Inline Container** where the chat should render and **Agentforce Chat** anywhere on the page; configure the core component's CPE with `orgId`, `deploymentDeveloperName`, `siteUrl`, `scrtUrl`.
 3. (Optional) Add **Agentforce Activity Tracker** to capture analytics, and **Agentforce Flow Container** to drive a Screen Flow from the conversation.
-4. (Optional) Add **esdUserContextCapture** and **esdEmbeddedMessagingPrechat** to the page to pass the logged-in user's context into the conversation. Grant the site's profiles access to `ESDUserContextController`.
+4. (Optional) Add **Agentforce AI Support / Search Results Toggle** (`agentforceStartChatButton`) to let users show/hide the inline chat on the page.
+5. (Optional) Add **esdUserContextCapture** and **esdEmbeddedMessagingPrechat** to the page to pass the logged-in user's context into the conversation. Grant the site's profiles access to `ESDUserContextController`.
 
 If no inline container is present, the chat renders as a floating FAB.
 
@@ -280,6 +282,7 @@ force-app/main/default/
     agentforceChatCPE/             core CPE
     agentforceChatInlineContainer/ placement target + welcome screen
     agentforceChatInlineContainerCPE/
+    agentforceStartChatButton/     AI Support / Search Results show-hide toggle
     agentforceActivityTracker/     headless analytics
     agentforceFlowContainer/       conversation-driven Screen Flow
     agentforceFlowContainerCPE/
