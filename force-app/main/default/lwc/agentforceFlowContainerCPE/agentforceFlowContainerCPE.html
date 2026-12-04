@@ -1,0 +1,128 @@
+<template>
+    <div class="cpe-container slds-p-around_small">
+        <!-- Section: Flow Selection -->
+        <div class="slds-form-element slds-m-bottom_medium">
+            <label class="slds-form-element__label">
+                <abbr class="slds-required" title="required">*</abbr>
+                Screen Flow
+            </label>
+
+            <template lwc:if={isLoadingFlows}>
+                <div class="slds-m-top_x-small">
+                    <lightning-spinner alternative-text="Loading flows..." size="small"></lightning-spinner>
+                    <span class="slds-m-left_small">Loading flows...</span>
+                </div>
+            </template>
+
+            <template lwc:elseif={flowLoadError}>
+                <div class="slds-text-color_error slds-m-top_x-small">
+                    {flowLoadError}
+                </div>
+            </template>
+
+            <template lwc:else>
+                <div class={dropdownClass} onblur={handleDropdownBlur}>
+                    <button
+                        class="slds-button slds-button_neutral slds-combobox__input flow-select-btn"
+                        aria-haspopup="listbox"
+                        onclick={handleDropdownToggle}
+                        type="button"
+                    >
+                        <span class="slds-truncate">{selectedFlowLabel}</span>
+                        <lightning-icon
+                            icon-name="utility:down"
+                            size="x-small"
+                            class="slds-m-left_x-small"
+                        ></lightning-icon>
+                    </button>
+
+                    <div class="slds-dropdown slds-dropdown_length-10 slds-dropdown_fluid flow-dropdown">
+                        <!-- Search Input -->
+                        <div class="slds-p-around_x-small">
+                            <lightning-input
+                                type="search"
+                                placeholder="Search flows..."
+                                value={searchTerm}
+                                onchange={handleSearchInput}
+                                variant="label-hidden"
+                            ></lightning-input>
+                        </div>
+
+                        <!-- Flow List -->
+                        <ul class="slds-listbox slds-listbox_vertical" role="listbox">
+                            <template lwc:if={hasFlowOptions}>
+                                <template for:each={filteredFlowOptions} for:item="flow">
+                                    <li
+                                        key={flow.value}
+                                        role="option"
+                                        class="slds-listbox__item flow-option"
+                                        data-value={flow.value}
+                                        onclick={handleFlowSelect}
+                                    >
+                                        <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_center">
+                                            <span class="slds-media__body">
+                                                <span class="slds-truncate flow-label">{flow.label}</span>
+                                                <template lwc:if={flow.description}>
+                                                    <span class="slds-text-body_small slds-text-color_weak flow-description">{flow.description}</span>
+                                                </template>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </template>
+                            <template lwc:else>
+                                <li class="slds-listbox__item slds-p-around_small slds-text-color_weak">
+                                    No flows found
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+            </template>
+
+            <div class="slds-form-element__help slds-text-color_weak">
+                Select the Screen Flow to render when a chat conversation starts
+            </div>
+        </div>
+
+        <!-- Section: Input Variable Name -->
+        <div class="slds-form-element slds-m-bottom_medium">
+            <lightning-input
+                label="Flow Input Variable Name"
+                value={inputVariableName}
+                onchange={handleInputVariableNameChange}
+                placeholder="conversationId"
+            ></lightning-input>
+            <div class="slds-form-element__help slds-text-color_weak">
+                Name of the input variable in your flow that will receive the conversation ID
+            </div>
+        </div>
+
+        <!-- Section: Completion Message -->
+        <div class="slds-form-element slds-m-bottom_medium">
+            <lightning-input
+                type="checkbox"
+                label="Send completion message to agent"
+                checked={sendCompletionMessage}
+                onchange={handleSendCompletionMessageChange}
+            ></lightning-input>
+            <div class="slds-form-element__help slds-text-color_weak">
+                When enabled, sends a message to the chat agent when the flow completes
+            </div>
+        </div>
+
+        <template lwc:if={showCompletionMessageInput}>
+            <div class="slds-form-element slds-m-bottom_medium slds-m-left_medium">
+                <lightning-input
+                    label="Completion Message"
+                    value={completionMessage}
+                    onchange={handleCompletionMessageChange}
+                    placeholder="Flow completed"
+                ></lightning-input>
+                <div class="slds-form-element__help slds-text-color_weak">
+                    Message to send to the agent when the flow completes
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

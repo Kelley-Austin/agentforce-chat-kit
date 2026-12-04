@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Carries the logged-in user's context (published by esdUserContextCapture, consumed by esdEmbeddedMessagingPrechat) so it can be passed into the Agentforce conversation.</description>
+    <isExposed>true</isExposed>
+    <masterLabel>User Context Channel</masterLabel>
+    <lightningMessageFields>
+        <description>Id of the running user (guest or authenticated)</description>
+        <fieldName>userId</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Contact Id of the authenticated community user, if any</description>
+        <fieldName>contactId</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Contact name of the authenticated community user, if any</description>
+        <fieldName>contactName</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Value of Contact.Community_Member_Type__c, if any</description>
+        <fieldName>communityMemberType</fieldName>
+    </lightningMessageFields>
+</LightningMessageChannel>

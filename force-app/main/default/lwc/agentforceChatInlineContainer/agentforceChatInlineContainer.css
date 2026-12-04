@@ -1,0 +1,300 @@
+/* ==================== WRAPPER ==================== */
+.agentforce-inline-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01);
+}
+
+.agentforce-inline-wrapper.is-hidden {
+    display: none;
+}
+
+/* ==================== POWERED BY FOOTER ==================== */
+/* Sits above the welcome/loading overlays (z-index 10). The projected chat
+   is a fixed overlay outside this component, so it can't be covered by
+   z-index; instead agentforceChat stops the overlay POWERED_BY_FOOTER_HEIGHT
+   above the bottom, leaving this strip visible. Keep the height in sync.
+   pointer-events: none so it never blocks clicks/taps. */
+.agentforce-powered-by {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #706e6b;
+    pointer-events: none;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+}
+
+/* ==================== CHAT PROJECTION TARGET ==================== */
+/* This container receives the projected chat UI from floating mode */
+.chat-projection-target {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Styles for projected chat are injected dynamically by the core component */
+
+/* ==================== WELCOME SCREEN OVERLAY ==================== */
+.welcome-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(
+        180deg,
+        var(--gradient-start, #e8f4fd) 0%,
+        var(--gradient-mid, #f5f9fc) 50%,
+        var(--gradient-end, #ffffff) 100%
+    );
+    border-radius: 12px;
+    overflow: hidden;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+}
+
+.welcome-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 2rem;
+    text-align: center;
+}
+
+.welcome-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 600px;
+}
+
+.agent-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(1, 118, 211, 0.3);
+    background: linear-gradient(135deg, #0176d3 0%, #032d60 100%);
+}
+
+.agent-avatar lightning-icon {
+    --sds-c-icon-color-foreground-default: #fff;
+    background: transparent;
+}
+
+.welcome-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #032d60;
+    margin: 0 0 0.75rem 0;
+    line-height: 1.2;
+}
+
+.welcome-title .callout {
+    color: #0176d3;
+}
+
+.welcome-subtitle {
+    font-size: 1rem;
+    color: #444;
+    margin: 0 0 2rem 0;
+    max-width: 500px;
+}
+
+.input-container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #d8dde6;
+    border-radius: 8px;
+    padding: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.message-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    background: transparent;
+    color: #181818;
+}
+
+.message-input::placeholder {
+    color: #706e6b;
+}
+
+.send-button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: #0176d3;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.send-button:hover:not(:disabled) {
+    background: #014486;
+    transform: scale(1.05);
+}
+
+.send-button:disabled {
+    background: #d8dde6;
+    cursor: not-allowed;
+}
+
+.send-icon {
+    width: 18px;
+    height: 18px;
+    fill: #fff;
+}
+
+.send-button:disabled .send-icon {
+    fill: #706e6b;
+}
+
+/* ==================== LOADING SCREEN ==================== */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(
+        180deg,
+        var(--gradient-start, #e8f4fd) 0%,
+        var(--gradient-mid, #f5f9fc) 50%,
+        var(--gradient-end, #ffffff) 100%
+    );
+    border-radius: 12px;
+    overflow: hidden;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+}
+
+.loading-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 2rem;
+    text-align: center;
+}
+
+.loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Loading avatar with fill animation */
+.agent-avatar-loading {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 16px rgba(1, 118, 211, 0.3);
+    /* Base background is semi-transparent version of primary color */
+    background: var(--loading-avatar-bg, rgba(1, 118, 211, 0.15));
+}
+
+/* The fill element that animates from bottom to top */
+.avatar-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: var(--fill-percent, 0%);
+    background: var(--fill-gradient, linear-gradient(135deg, #0176d3 0%, #032d60 100%));
+    transition: height 0.3s ease-out;
+    border-radius: 0 0 50% 50%;
+}
+
+/* When fill is completing quickly (agent responded early), use faster transition */
+.avatar-fill.completing {
+    transition: height 0.5s ease-in-out;
+}
+
+/* The icon sits on top of the fill */
+.avatar-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.avatar-icon lightning-icon {
+    --sds-c-icon-color-foreground-default: #fff;
+    background: transparent;
+}
+
+.loading-message {
+    font-size: 1.25rem;
+    font-weight: 600;
+    /* color set via style attribute using welcomeTitleColor design token */
+    margin: 0;
+    max-width: 420px;
+    line-height: 1.5;
+    text-align: center;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(4px);
+    white-space: pre-line;
+}
+
+/* Animated dots after the message */
+.loading-message::after {
+    content: '';
+    animation: loading-dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes loading-dots {
+    0% { content: ''; }
+    25% { content: '.'; }
+    50% { content: '..'; }
+    75% { content: '...'; }
+    100% { content: ''; }
+}

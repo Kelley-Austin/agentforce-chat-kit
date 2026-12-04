@@ -1,0 +1,36 @@
+.cpe-container {
+    background-color: #f3f3f3;
+}
+
+.flow-select-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+}
+
+.flow-dropdown {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.flow-option {
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.flow-option:hover {
+    background-color: #f3f3f3;
+}
+
+.flow-label {
+    display: block;
+    font-weight: 500;
+}
+
+.flow-description {
+    display: block;
+    font-size: 0.75rem;
+    margin-top: 0.125rem;
+}
