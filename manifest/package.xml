@@ -35,6 +35,16 @@
         <name>CustomObject</name>
     </types>
     <types>
+        <members>MessagingSession.Community_Member_Type_String__c</members>
+        <members>MessagingSession.ContactId_String__c</members>
+        <members>MessagingSession.UserId_String__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Update_Messaging_Session_User_Context</members>
+        <name>Flow</name>
+    </types>
+    <types>
         <members>Agentforce_Activity__c.All</members>
         <name>ListView</name>
     </types>

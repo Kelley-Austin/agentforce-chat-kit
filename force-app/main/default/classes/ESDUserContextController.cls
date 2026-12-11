@@ -42,7 +42,7 @@ public without sharing class ESDUserContextController {
             'ContactName' => contactName,
             'CommunityMemberType' => communityMemberType
         };
-        Flow.Interview.createInterview('Create_Case_from_ESD_Context', inputs).start();
+        Flow.Interview.createInterview('Update_Messaging_Session_User_Context', inputs).start();
     }
 
     public class UserContext {

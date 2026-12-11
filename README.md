@@ -49,7 +49,7 @@ Experience Cloud page
 |-- esdUserContextCapture  (user context, headless)
 |     - ESDUserContextController.getUserContext  -->  publishes on UserContextChannel (LMS)
 |     - on conversation open: ESDUserContextController.updateMessagingSession
-|       --> launches the Create_Case_from_ESD_Context flow
+|       --> launches the Update_Messaging_Session_User_Context flow
 |
 |-- esdEmbeddedMessagingPrechat  (hidden prechat, headless)
       - subscribes to UserContextChannel
@@ -92,7 +92,7 @@ The core component declares the `lightningCommunity__RelaxedCSP` capability, req
 
 `MessagingApiService` is intentionally `without sharing` so guest users in Experience Cloud can obtain the token-request configuration. It returns config only; the actual Messaging API calls are made client-side. The Org Id is normalized to the 15-character form the Messaging API requires.
 
-| `ESDUserContextController` | `without sharing` | `getUserContext() : UserContext` *(cacheable)*, `updateMessagingSession(sessionId, userId, contactId, communityMemberType, contactName)` *(starts the `Create_Case_from_ESD_Context` flow)* |
+| `ESDUserContextController` | `without sharing` | `getUserContext() : UserContext` *(cacheable)*, `updateMessagingSession(sessionId, userId, contactId, communityMemberType, contactName)` *(starts the `Update_Messaging_Session_User_Context` flow)* |
 
 Each class ships with a test class: `AgentforceActivityServiceTest`, `AgentforceFlowControllerTest`, `MessagingApiServiceTest`, `ESDUserContextControllerTest` (the community/guest tests skip themselves in orgs with no Experience Cloud profile or guest user).
 
@@ -223,10 +223,11 @@ Prerequisites:
 - An Agentforce / Messaging for In-App and Web **Embedded Service Deployment (Enhanced Web V2)** and an Experience Cloud site.
 - For the user-context components (`esd*` / `ESDUserContextController`), these must exist in the target org **before** deploying (they are org-specific and not included here):
   - Field **`Contact.Community_Member_Type__c`** (Text or Picklist).
-  - Autolaunched flow **`Create_Case_from_ESD_Context`** with input variables `SessionId` (the Conversation Id, matched against `MessagingSession.ConversationId`), `UserId`, `ContactId`, `ContactName`, `CommunityMemberType`.
   - Hidden prechat fields `UserId`, `ContactId`, `Community_Member_Type` configured on the Embedded Service deployment.
 
-  If you don't need user context, delete `lwc/esd*`, `classes/ESDUserContextController*` and `messageChannels/UserContextChannel*` before deploying.
+  Included in this repo for that feature: the autolaunched flow **`Update_Messaging_Session_User_Context`** (finds the `Conversation` by `ConversationIdentifier`, then writes the context to the related `MessagingSession` and links the Contact on its `MessagingEndUser`) and three Text fields on MessagingSession: `UserId_String__c`, `ContactId_String__c`, `Community_Member_Type_String__c`.
+
+  If you don't need user context, delete `lwc/esd*`, `classes/ESDUserContextController*`, `messageChannels/UserContextChannel*`, `flows/Update_Messaging_Session_User_Context*` and `objects/MessagingSession` before deploying.
 
 ```bash
 # Authenticate
@@ -238,6 +239,10 @@ sf project deploy start --target-org my-org
 # Or validate only
 sf project deploy start --target-org my-org --dry-run
 ```
+
+### Routing the chat to the agent
+
+The Messaging channel needs an Omni-Channel flow that sends each new session to the Agentforce agent. A template is in [`templates/Route_To_Agentforce.flow-meta.xml`](templates/Route_To_Agentforce.flow-meta.xml): one Route Work element (service channel `sfdc_livemessage`, routing type Agentforce, plus a fallback queue). It is kept out of `force-app` because it points to org-specific records. To use it, replace `REPLACE_WITH_AGENT_LABEL`, `REPLACE_WITH_AGENT_API_NAME` and `REPLACE_WITH_FALLBACK_QUEUE_ID`, move it to `force-app/main/default/flows/`, deploy, and select it under **Messaging Settings → your channel → Omni-Channel Routing**. Building the same flow in Flow Builder takes a few minutes too.
 
 Post-deploy, in the org:
 
@@ -288,11 +293,15 @@ force-app/main/default/
     agentforceFlowContainerCPE/
     esdUserContextCapture/         user context -> LMS + Messaging Session
     esdEmbeddedMessagingPrechat/   hidden prechat fields
+  flows/
+    Update_Messaging_Session_User_Context   writes user context to MessagingSession / MessagingEndUser
   messageChannels/
     AgentforceSessionChannel       LMS channel for session events
     UserContextChannel             LMS channel for user context
   objects/
     Agentforce_Activity__c         analytics object (11 fields, 1 list view)
+    MessagingSession               3 Text fields for the user context
+templates/Route_To_Agentforce      Omni-Channel routing flow template (not deployed)
 config/project-scratch-def.json    scratch org definition
 manifest/package.xml               deploy manifest
 ```

@@ -6,7 +6,7 @@
  * debug message) when the org has none, so the class deploys to any org.
  *
  * Prerequisites (see README): Contact.Community_Member_Type__c and the
- * Create_Case_from_ESD_Context autolaunched flow must exist in the target org.
+ * Update_Messaging_Session_User_Context autolaunched flow must exist in the target org.
  */
 @isTest
 private class ESDUserContextControllerTest {
